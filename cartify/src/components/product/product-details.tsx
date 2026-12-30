@@ -1,0 +1,42 @@
+import axios from "axios";
+import type { Root } from "./types";
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+export default function ProductDetails() {
+    const { productId } = useParams()
+    const [productDetails, setProductDetails] = useState<Root | null>(null);
+
+    useEffect(() => {
+        getProductDetailsById(productId);
+    }, [productId]);
+
+    async function getProductDetailsById(productId: string | undefined): Promise<Root> {
+        try {
+            const response = await axios.get(`https://ecommerce.routemisr.com/api/v1/products/${productId}`);
+            console.log('Product details:', response.data.data);
+            setProductDetails(response.data.data);
+            return response.data;
+        } catch (error) {
+            console.error('Error fetching product details:', error);
+            throw error;
+        }
+    }
+
+    return (
+        <div className='container py-4 text-start'>
+            <div className='card shadow-sm p-3 p-md-4'>
+                <div className='row align-items-center g-4'>
+                    <div className='col-md-5'>
+                        <img src={productDetails?.imageCover} alt={productDetails?.title} className='img-fluid rounded-3' />
+                    </div>
+                    <div className='col-md-7'>
+                        <h1 className='h2 text-body fw-bold mb-3'>{productDetails?.title}</h1>
+                        <p className='fs-4 fw-bold mb-3'>{productDetails?.price}</p>
+                        <p className='text-body-secondary mb-0'>{productDetails?.description}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}

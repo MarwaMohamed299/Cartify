@@ -1,12 +1,21 @@
+import { useNavigate } from "react-router-dom"
+import type { Root } from "./types"
 
-export default function productCard(props:any) {
-    const [name, price, description] = [props.name, props.price, props.description]
+
+export default function ProductCard({ props }: { props: Root }) {
+  const { title, price, description } = props
+  let navigate = useNavigate()
   return (
-    <div className='container mx-auto p-4 bg-danger text-white shadow rounded-3'>
-        Product Card
-        <h3>{name}</h3>
-        <p>{description}</p>
-        <p>${price.toFixed(2)}</p>
+    <div className='card h-100 shadow-sm'>
+      <img src={props.imageCover} alt={title} className='card-img-top' />
+      <div className='card-body d-flex flex-column text-start'>
+        <h3 className='card-title h5'>{title}</h3>
+        <p className='card-text'>{description}</p>
+        <p className='mt-auto mb-0 fw-semibold'>${price.toFixed(2)}</p>
+        <button className='btn btn-primary mt-2' onClick={() => navigate(`/products/${props.id}`)}>
+          View Details
+        </button>
+      </div>
     </div>
   )
 }

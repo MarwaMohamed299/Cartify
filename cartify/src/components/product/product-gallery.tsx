@@ -1,13 +1,45 @@
-import ProductCard from './product-card'
+import { useEffect, useState } from 'react';
 import axios from "axios";
-export default function productGallery() {
-    getAllProducts(){
-        axios.get
-    }
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import ProductCard from './product-card';
+import type { Root } from './types';
+export default function ProductGallery() {
+  const { brandId } = useParams<'brandId'>();
+  const [searchParams] = useSearchParams();
+  const brand = brandId ?? (searchParams.get('brand') || null);
+  const [result, setResult] = useState<{ brand: string | null; products: Root[] | null } | null>(null);
+
+  useEffect(() => {
+    axios.get<{ data: Root[] }>('https://ecommerce.routemisr.com/api/v1/products', {
+      params: brand ? { brand } : undefined,
+    }).then(({ data }) => {
+      setResult({ brand, products: data.data });
+    }).catch(() => {
+      setResult({ brand, products: null });
+    });
+  }, [brand]);
+
+  const currentResult = result?.brand === brand ? result : null;
+  const products = currentResult?.products;
+
   return (
     <div className='container mx-auto p-4 bg-light text-dark'>
-        Products
-        <ProductCard props = {{ name: "Product 1", description: "This is product 1", price: 19.99 }} />
+        <div className='d-flex flex-wrap gap-2 justify-content-between align-items-center'>
+          <h1 className='h4 text-dark m-0'>{brand ? 'Products by brand' : 'Products'}</h1>
+          <div className='d-flex gap-2'>
+            {brand && <Link to='/products' className='btn btn-outline-secondary btn-sm'>Clear brand filter</Link>}
+            <Link to='/brands' className='btn btn-outline-primary btn-sm'>Browse Brands</Link>
+          </div>
+        </div>
+        {products === null && <p className='alert alert-warning mt-3' role='alert'>Could not load products.</p>}
+        {products?.length === 0 && <p className='mt-3'>No products found.</p>}
+        <div className='row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 mt-1'>
+          {products?.map((product) => (
+            <div className='col' key={product.id}>
+              <ProductCard props={product} />
+            </div>
+          ))}
+        </div>
     </div>
   )
 }
