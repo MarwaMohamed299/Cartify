@@ -6,6 +6,7 @@ import { getAuthError, signUp } from "./authApi";
 import { registerSchema, type RegisterValues } from "../../schema/authSchemas";
 import ApiLoader from '../Shared/ApiLoader';
 import { AuthPage, SocialButtons } from "../../Layouts/AuthLayout";
+import { toast } from '@heroui/react';
 
 const benefits = [
   { icon: "seedling", title: "Fresh produce" },
@@ -38,10 +39,12 @@ export default function Register() {
     try {
       await signUp(fields);
       navigate("/login", { replace: true, state: { accountCreated: true } });
+      toast.success("Account created successfully! Please log in.");
     } catch (error) {
       setMessage(
         getAuthError(error, "Unable to create your account. Please try again."),
       );
+      toast.danger(getAuthError(error, "Unable to create your account. Please try again."));
     }
   }
 

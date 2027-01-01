@@ -7,6 +7,7 @@ import { getAuthError, signIn } from './authApi'
 import { loginSchema, type LoginValues } from '../../schema/authSchemas'
 import { AuthPage, SocialButtons } from '../../Layouts/AuthLayout'
 import ApiLoader from '../Shared/ApiLoader';
+import { toast } from '@heroui/react'
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false)
@@ -26,9 +27,11 @@ export default function Login() {
     try {
       const token = await signIn(credentials)
       updateToken(token, remember)
+      toast.success('Signed in successfully!')
       navigate('/products', { replace: true })
     } catch (error) {
       setMessage(getAuthError(error, 'Unable to sign in. Please try again.'))
+      toast.danger(getAuthError(error, 'Unable to sign in. Please try again.'))
     }
   }
 
