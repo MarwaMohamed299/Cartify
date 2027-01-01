@@ -135,3 +135,21 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.breadcrumbs__link {
+  color: var(--cartify-green);
+  font-weight: 600;
+}
+
+.breadcrumbs__separator {
+  color: var(--cartify-muted);
+}
