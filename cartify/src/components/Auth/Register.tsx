@@ -4,6 +4,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { getAuthError, signUp } from "./authApi";
 import { registerSchema, type RegisterValues } from "../../schema/authSchemas";
+import ApiLoader from '../Shared/ApiLoader';
 import { AuthPage, SocialButtons } from "../../Layouts/AuthLayout";
 
 const benefits = [
@@ -213,7 +214,7 @@ export default function Register() {
           disabled={!isValid || isSubmitting}
           aria-busy={isSubmitting}
         >
-          {isSubmitting ? "Creating account…" : "Create account"}
+          {isSubmitting ? <ApiLoader label='Creating account' inline /> : 'Create account'}
         </button>
       </form>
       <p role="status" className="auth-status">

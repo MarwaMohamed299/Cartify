@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from 'react-router-dom';
 import BrandCard from './brand-card';
 import type { Root } from './types';
+import ApiLoader from '../../components/Shared/ApiLoader';
 
 export default function BrandsGallery() {
     const [brands, setBrands] = useState<Root[] | null>(null);
@@ -21,6 +22,7 @@ export default function BrandsGallery() {
                 <h1 className='h4 text-dark m-0'>Brands</h1>
                 <Link to='/products' className='btn btn-outline-secondary btn-sm'>All Products</Link>
             </div>
+            {brands === null && !loadFailed && <ApiLoader label='Loading brands' />}
             {loadFailed && <p className='alert alert-warning mt-3' role='alert'>Could not load brands.</p>}
             {brands?.length === 0 && <p className='mt-3'>No brands found.</p>}
             <div className='row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 mt-1'>

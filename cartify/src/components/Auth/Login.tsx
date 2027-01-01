@@ -6,6 +6,7 @@ import { useAuth } from '../../context/auth'
 import { getAuthError, signIn } from './authApi'
 import { loginSchema, type LoginValues } from '../../schema/authSchemas'
 import { AuthPage, SocialButtons } from '../../Layouts/AuthLayout'
+import ApiLoader from '../Shared/ApiLoader';
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false)
@@ -64,7 +65,7 @@ export default function Login() {
           <label className="form-check-label" htmlFor="remember">Keep me signed in</label>
         </div>
         <button className="btn auth-primary" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
-          {isSubmitting ? 'Signing in…' : 'Sign in'}
+          {isSubmitting ? <ApiLoader label='Signing in' inline /> : 'Sign in'}
         </button>
       </form>
       <p role="status" className="auth-status">{message}</p>

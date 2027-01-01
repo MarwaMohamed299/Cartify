@@ -2,16 +2,19 @@ import axios from "axios";
 import type { Root } from "./types";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import ApiLoader from "../../components/Shared/ApiLoader";
 
 export default function ProductDetails() {
     const { productId } = useParams()
     const [productDetails, setProductDetails] = useState<Root | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         getProductDetailsById(productId);
     }, [productId]);
 
     async function getProductDetailsById(productId: string | undefined): Promise<Root> {
+        setIsLoading(true);
         try {
             const response = await axios.get(`https://ecommerce.routemisr.com/api/v1/products/${productId}`);
             console.log('Product details:', response.data.data);
@@ -20,8 +23,12 @@ export default function ProductDetails() {
         } catch (error) {
             console.error('Error fetching product details:', error);
             throw error;
+        } finally {
+            setIsLoading(false);
         }
     }
+
+    if (isLoading) return <ApiLoader label='Loading product details' />;
 
     return (
         <div className='container py-4 text-start'>

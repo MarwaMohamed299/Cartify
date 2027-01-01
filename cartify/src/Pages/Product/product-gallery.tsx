@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import ProductCard from './product-card';
 import type { Root } from './types';
+import ApiLoader from '../../components/Shared/ApiLoader';
 export default function ProductGallery() {
   const { brandId } = useParams<'brandId'>();
   const [searchParams] = useSearchParams();
@@ -38,6 +39,7 @@ export default function ProductGallery() {
             <Link to='/brands' className='btn btn-outline-primary btn-sm'>Browse Brands</Link>
           </div>
         </div>
+        {currentResult === null && <ApiLoader label='Loading products' />}
         {products === null && <p className='alert alert-warning mt-3' role='alert'>Could not load products.</p>}
         {products?.length === 0 && <p className='mt-3'>No products found.</p>}
         <div className='row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 mt-1'>
