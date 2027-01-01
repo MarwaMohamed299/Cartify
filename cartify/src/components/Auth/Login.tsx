@@ -19,18 +19,16 @@ export default function Login() {
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     mode: 'onChange',
-    defaultValues: { email: '', password: '', remember: false },
+    defaultValues: { email: '', password: '' },
   })
 
-  async function onSubmit({ remember, ...credentials }: LoginValues) {
-    setMessage('')
+  async function onSubmit(credentials: LoginValues) {
     try {
       const token = await signIn(credentials)
-      updateToken(token, remember)
+      updateToken(token)
       toast.success('Signed in successfully!')
       navigate('/products', { replace: true })
     } catch (error) {
-      setMessage(getAuthError(error, 'Unable to sign in. Please try again.'))
       toast.danger(getAuthError(error, 'Unable to sign in. Please try again.'))
     }
   }
@@ -42,7 +40,7 @@ export default function Login() {
         <p>Find your daily favorites and discover something fresh for your next shop.</p>
       </>
     }>
-      <SocialButtons onSelect={(provider : any) => setMessage(`${provider} sign-in is unavailable.`)} />
+      <SocialButtons onSelect={(provider) => setMessage(`${provider} sign-in is unavailable.`)} />
       {accountCreated && <p role="status" className="text-success">Account created. Sign in to continue.</p>}
       <form className="auth-form" noValidate onSubmit={handleSubmit(onSubmit)}>
         <div>
@@ -62,10 +60,6 @@ export default function Login() {
             </button>
           </div>
           {errors.password && <p className="invalid-feedback d-block mb-0" id="login-password-error">{errors.password.message}</p>}
-        </div>
-        <div className="form-check">
-          <input className="form-check-input" id="remember" {...register('remember')} type="checkbox" />
-          <label className="form-check-label" htmlFor="remember">Keep me signed in</label>
         </div>
         <button className="btn auth-primary" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
           {isSubmitting ? <ApiLoader label='Signing in' inline /> : 'Sign in'}

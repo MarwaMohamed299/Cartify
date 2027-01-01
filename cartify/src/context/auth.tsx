@@ -2,7 +2,7 @@ import { createContext, useContext } from 'react'
 
 type AuthContextValue = {
   token: string | null
-  updateToken: (token: string, remember: boolean) => void
+  updateToken: (token: string) => void
   logout: () => void
 }
 

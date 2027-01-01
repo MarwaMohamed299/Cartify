@@ -5,7 +5,6 @@ const email = z.string().trim().email('Enter a valid email address.')
 export const loginSchema = z.object({
   email,
   password: z.string().min(1, 'Enter your password.'),
-  remember: z.boolean(),
 })
 
 export const registerSchema = z.object({

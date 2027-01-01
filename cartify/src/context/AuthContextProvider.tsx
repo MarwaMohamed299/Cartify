@@ -4,20 +4,14 @@ import { AuthContext } from './auth'
 const tokenKey = 'cartify.auth.token'
 
 export default function AuthContextProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState(() =>
-    sessionStorage.getItem(tokenKey) ?? localStorage.getItem(tokenKey),
-  )
+  const [token, setToken] = useState(() => localStorage.getItem(tokenKey))
 
-  function updateToken(nextToken: string, remember: boolean) {
-    const storage = remember ? localStorage : sessionStorage
-    const otherStorage = remember ? sessionStorage : localStorage
-    storage.setItem(tokenKey, nextToken)
-    otherStorage.removeItem(tokenKey)
+  function updateToken(nextToken: string) {
+    localStorage.setItem(tokenKey, nextToken)
     setToken(nextToken)
   }
 
   function logout() {
-    sessionStorage.removeItem(tokenKey)
     localStorage.removeItem(tokenKey)
     setToken(null)
   }
