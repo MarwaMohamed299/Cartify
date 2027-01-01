@@ -1,4 +1,12 @@
 :root {
+  --cartify-green: #166246;
+  --cartify-green-hover: #0e4c35;
+  --cartify-ink: #172f26;
+  --cartify-muted: #52655c;
+  --cartify-border: #d5e0d9;
+  --cartify-surface: #f8fbf9;
+  --cartify-radius: .75rem;
+  --cartify-font: 'Segoe UI', system-ui, sans-serif;
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
@@ -29,6 +37,24 @@
     font-size: 16px;
   }
 }
+
+a.cartify-brand {
+  color: var(--cartify-green);
+  font-family: var(--cartify-font);
+  font-size: 1.22rem;
+  font-weight: 650;
+}
+
+.cartify-brand-icon {
+  width: 2.15rem;
+  aspect-ratio: 1;
+  border-radius: .7rem;
+  background: var(--cartify-green);
+  color: white;
+  font-size: .9rem;
+}
+
+a.cartify-brand:hover { color: var(--cartify-green-hover); }
 
 @media (prefers-color-scheme: dark) {
   :root {
